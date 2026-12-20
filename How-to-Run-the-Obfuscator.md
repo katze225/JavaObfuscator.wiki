@@ -88,3 +88,32 @@ Minecraft plugin with libraries:
 ```bash
 java -jar JavaObfuscator.jar PowerClans.jar PowerClans-obf.jar --libs target/libs/*
 ```
+
+### Minecraft client (MCP / custom client)
+
+Example for a custom Minecraft client built from MCP (classes like
+`net/minecraft/client/...`). All transformers together with libraries:
+
+```bash
+java -jar JavaObfuscator-1.1.jar MyClient.jar MyClient-obf.jar \
+  --strings --numbers --booleans --expression --flow --dispatcher --shuffle --field-access --trash \
+  --seed 12345 \
+  --libs "libs/*" \
+  --libs "lib/*"
+```
+
+If the client depends on the Minecraft client JAR or other libraries, pass them
+too (for example MCP `jars/`, `lib/`, or a Minecraft version's `libraries/`):
+
+```bash
+java -jar JavaObfuscator-1.1.jar out/MyClient.jar out/MyClient-obf.jar \
+  --strings --numbers --booleans --expression --flow --dispatcher --shuffle --field-access --trash \
+  --seed 12345 \
+  --libs "libs/*" \
+  --libs "lib/*" \
+  --libs "jars/*"
+```
+
+Use every `--libs` path that contains `net/minecraft/...`, LWJGL, authlib, gson,
+log4j, netty or other client dependencies. If some classes are unresolved, the
+obfuscator prints warnings with their names — add the JARs that contain them.

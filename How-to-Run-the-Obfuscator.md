@@ -59,61 +59,30 @@ java -jar JavaObfuscator.jar input.jar output.jar --libs path/to/paper-api.jar
 
 ### Examples
 
-Enable all transformers (default):
-
+**Plugin (Paper/Bukkit)**
 ```bash
-java -jar JavaObfuscator.jar input.jar output.jar
+java -jar JavaObfuscator-1.1.jar PowerClans.jar PowerClans-obf.jar --libs "target/libs/*"
 ```
 
-Enable specific transformers:
-
+**Fabric mod**
 ```bash
-java -jar JavaObfuscator.jar input.jar output.jar --strings --numbers --flow
+java -jar JavaObfuscator-1.1.jar build/libs/mymod.jar build/libs/mymod-obf.jar \
+  --libs "libs/*" --libs "$HOME/.gradle/caches/fabric-loom"
 ```
 
-Disable all transformers except strings and dispatcher:
-
-```bash
-java -jar JavaObfuscator.jar input.jar output.jar --strings --dispatcher
-```
-
-Custom name length and reproducible seed:
-
-```bash
-java -jar JavaObfuscator.jar input.jar output.jar --names-length 60 --seed 12345
-```
-
-Minecraft plugin with libraries:
-
-```bash
-java -jar JavaObfuscator.jar PowerClans.jar PowerClans-obf.jar --libs target/libs/*
-```
-
-### Minecraft client (MCP / custom client)
-
-Example for a custom Minecraft client built from MCP (classes like
-`net/minecraft/client/...`). All transformers together with libraries:
-
+**Minecraft client (MCP / custom client)**
 ```bash
 java -jar JavaObfuscator-1.1.jar MyClient.jar MyClient-obf.jar \
-  --strings --numbers --booleans --expression --flow --dispatcher --shuffle --field-access --trash \
-  --seed 12345 \
-  --libs "libs/*" \
-  --libs "lib/*"
+  --libs "libs/*" --libs "lib/*" --libs "jars/*"
 ```
 
-If the client depends on the Minecraft client JAR or other libraries, pass them
-too (for example MCP `jars/`, `lib/`, or a Minecraft version's `libraries/`):
-
+**Console application**
 ```bash
-java -jar JavaObfuscator-1.1.jar out/MyClient.jar out/MyClient-obf.jar \
-  --strings --numbers --booleans --expression --flow --dispatcher --shuffle --field-access --trash \
-  --seed 12345 \
-  --libs "libs/*" \
-  --libs "lib/*" \
-  --libs "jars/*"
+java -jar JavaObfuscator-1.1.jar app.jar app-obf.jar --seed 12345
 ```
 
-Use every `--libs` path that contains `net/minecraft/...`, LWJGL, authlib, gson,
-log4j, netty or other client dependencies. If some classes are unresolved, the
-obfuscator prints warnings with their names — add the JARs that contain them.
+All transformers are enabled unless specific flags are passed. For explicit selection:
+```bash
+java -jar JavaObfuscator-1.1.jar input.jar output.jar \
+  --strings --numbers --booleans --expression --flow --dispatcher --shuffle --field-access --trash
+```
